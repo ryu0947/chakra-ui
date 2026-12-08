@@ -2,11 +2,12 @@ import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
 
 const config = defineConfig({
   globalCss: {
-    body: {
-      bgColor: "gray.100",
-      color: "gray.800",
+    html: {
+      bg: "#ccc",
+      color: "#333",
+      fontFamily: "Roboto, sans-serif",
     },
   },
 });
 
-export const theme = createSystem(defaultConfig, config);
+export const system = createSystem(defaultConfig, config);
