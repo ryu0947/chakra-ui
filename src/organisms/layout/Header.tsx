@@ -5,7 +5,6 @@ import {
   Box,
   IconButton,
   Drawer,
-  Button,
 } from "@chakra-ui/react";
 import { FiMenu, FiX } from "react-icons/fi";
 import { memo, useState } from "react";
@@ -52,34 +51,42 @@ export const Header = memo(() => {
               {open ? <FiX color="#fff" /> : <FiMenu color="#fff" />}
             </IconButton>
           </Drawer.Trigger>
-          <Drawer.Backdrop />
           <Drawer.Positioner>
             <Drawer.Content>
               <Drawer.Body p={0} bgColor="gray.100">
-                <Button
+                <Link to="/home"
+                  display="block"
+                  p={4}
                   w="100%"
+                  color="black"
                   bgColor="gray.100"
                   fontWeight="bold"
                   _hover={{ bgColor: "gray.300" }}
                 >
                   TOP
-                </Button>
-                <Button
+                </Link>
+                <Link to="/home/user_management"
+                  display="block"
+                  p={4}
                   w="100%"
+                  color="black"
                   bgColor="gray.100"
                   fontWeight="bold"
                   _hover={{ bgColor: "gray.300" }}
                 >
                   ユーザー一覧
-                </Button>
-                <Button
+                </Link>
+                <Link to="/home/setting"
+                  display="block"
+                  p={4}
+                  color="black"
                   w="100%"
                   bgColor="gray.100"
                   fontWeight="bold"
                   _hover={{ bgColor: "gray.300" }}
                 >
                   設定
-                </Button>
+                </Link>
               </Drawer.Body>
             </Drawer.Content>
           </Drawer.Positioner>
