@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 
 export const Login = memo(() => {
-  const [userId, setUserId] = useState('');
+  const [userId, setUserId] = useState("");
   const { login, loading } = useAuth();
   const onChangeUserId = (e: ChangeEvent<HTMLInputElement>) => setUserId(e.target.value);
 
@@ -20,7 +20,9 @@ export const Login = memo(() => {
         <Separator my={4} borderColor="gray.200" />
         <Stack gap={6} py={4} px={10}>
           <Input placeholder="ユーザーID" borderColor="gray.200" value={userId} onChange={onChangeUserId} />
-          <PrimaryButton disabled={userId === ""} loading={loading} onClick={onClickLogin}>ログイン</PrimaryButton>
+          <PrimaryButton disabled={userId === ""} loading={loading} onClick={onClickLogin}>
+            ログイン
+          </PrimaryButton>
         </Stack>
       </Box>
     </Flex>

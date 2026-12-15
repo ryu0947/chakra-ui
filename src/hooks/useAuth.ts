@@ -1,11 +1,13 @@
 import axios from "axios";
 import { useCallback, useState } from "react";
 import type { User } from "../types/api/user";
+import { useMessage } from "./useMessage";
 import { useNavigate } from "react-router";
 
 export const useAuth = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const { showMessage } = useMessage();
 
   const login = useCallback(
     (id: string) => {
@@ -15,15 +17,16 @@ export const useAuth = () => {
         .get<User>(`https://jsonplaceholder.typicode.com/users/${id}`)
         .then((res) => {
           if (res.data) {
+            showMessage({ title: "ログインしました", type: "success" });
             navigate("/home");
           } else {
-            alert("ユーザーが見つかりません");
+            showMessage({ title: "ユーザーが見つかりません", type: "error" });
           }
         })
-        .catch(() => alert("ログインできません"))
+        .catch(() => showMessage({ title: "ログインできません", type: "error" }))
         .finally(() => setLoading(false));
     },
-    [navigate],
+    [navigate, showMessage],
   );
 
   return { login, loading };
