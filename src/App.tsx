@@ -4,7 +4,7 @@ import { Login } from "./components/pages/Login";
 import { Setting } from "./components/pages/Setting";
 import { UserManagement } from "./components/pages/UserManagement";
 import { Page404 } from "./components/pages/Page404";
-import { HeaderLayout } from "./templates/HeaderLayout";
+import { HeaderLayout } from "./components/templates/HeaderLayout";
 
 export default function App() {
   return (

@@ -1,7 +1,7 @@
 import { Flex, Heading, Box } from "@chakra-ui/react";
 import { Link as ChakraLink } from "@chakra-ui/react";
 import { Link } from "react-router";
-import { MenuDrawer } from "../../components/molecules/MenuDrawer";
+import { MenuDrawer } from "../../molecules/MenuDrawer";
 import { memo, useState } from "react";
 
 export const Header = memo(() => {
