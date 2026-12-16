@@ -2,10 +2,9 @@ import { Flex, Heading, Box } from "@chakra-ui/react";
 import { Link as ChakraLink } from "@chakra-ui/react";
 import { Link } from "react-router";
 import { MenuDrawer } from "../../molecules/MenuDrawer";
-import { memo, useState } from "react";
+import { memo } from "react";
 
 export const Header = memo(() => {
-  const [open, setOpen] = useState(false);
   return (
     <>
       <Flex
@@ -42,7 +41,7 @@ export const Header = memo(() => {
             <Link to="/home/setting/">設定</Link>
           </ChakraLink>
         </Flex>
-        <MenuDrawer open={open} setOpen={setOpen} />
+        <MenuDrawer/>
       </Flex>
     </>
   );

@@ -1,14 +1,8 @@
 import { Drawer } from "@chakra-ui/react";
 import { Link as ChakraLink } from "@chakra-ui/react";
 import { Link } from "react-router";
-import { memo } from "react";
-import { DrawerButton } from "../atoms/button/DrawerButton";
-
-type Props = {
-    open: boolean;
-    setOpen: (open: boolean) => void;
-
-}
+import { memo, useState } from "react";
+import { DrawerToggleButton } from "../atoms/button/DrawerToggleButton";
 
 const menuItems = [
   { to: "/home/", label: "TOP" },
@@ -16,8 +10,11 @@ const menuItems = [
   { to: "/home/setting/", label: "設定" },
 ];
 
-export const MenuDrawer = memo((props: Props) => { 
-    const { open, setOpen } = props;
+export const MenuDrawer = memo(() => {
+  const [open, setOpen] = useState(false);
+  const onClickDrawer = () => {
+    setOpen(!open);
+  };
   return (
     <Drawer.Root
       open={open}
@@ -25,7 +22,7 @@ export const MenuDrawer = memo((props: Props) => {
       placement="start"
     >
       <Drawer.Backdrop />
-      <DrawerButton open={open} />
+      <DrawerToggleButton open={open} onClick={onClickDrawer} />
       <Drawer.Positioner>
         <Drawer.Content>
           <Drawer.Body p={0} bgColor="gray.100">
