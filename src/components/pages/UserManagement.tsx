@@ -5,7 +5,6 @@ import { useAllUsers } from "../../hooks/useAllUsers";
 
 export const UserManagement = memo(() => {
   const { getUsers, loading, users } = useAllUsers();
-
   useEffect(() => getUsers(), []);
 
   return (
@@ -18,7 +17,11 @@ export const UserManagement = memo(() => {
         <Wrap p={{ base: 4, md: 10 }}>
           {users.map((user) => (
             <WrapItem key={user.id} mx="auto">
-              <UserCard imgUrl="https://picsum.photos/160" userName={user.username} fullName={user.name} />;
+              <UserCard
+                imgUrl="https://picsum.photos/160"
+                userName={user.username}
+                fullName={user.name}
+              />
             </WrapItem>
           ))}
         </Wrap>
