@@ -1,21 +1,21 @@
 import { Stack, CloseButton, Dialog, Field, Input } from "@chakra-ui/react";
 import { memo } from "react";
+import type { User } from "../../../types/api/user";
 
 type Props = {
+  user: User | null;
   open: boolean;
-  setOpen: (open: boolean) => void;
-  userName: string;
-  fullName: string;
+  onToggle: () => void;
 };
 
 export const UserDetailModal = memo((props: Props) => {
-  const { open, setOpen, userName, fullName } = props;
+  const { user, open, onToggle } = props;
   return (
     <>
       <Dialog.Root
         trapFocus={false}
         open={open}
-        onOpenChange={(e) => setOpen(e.open)}
+        onOpenChange={() => onToggle()}
         motionPreset="slide-in-bottom"
       >
         <Dialog.Backdrop />
@@ -31,16 +31,16 @@ export const UserDetailModal = memo((props: Props) => {
               <Stack gap={4}>
                 <Field.Root>
                   <Field.Label>名前</Field.Label>
-                  <Input value={userName} borderColor="gray.200" readOnly />
+                  <Input value={user?.username} borderColor="gray.200" readOnly />
                 </Field.Root>
                 <Field.Root>
                   <Field.Label>フルネーム</Field.Label>
-                  <Input value={fullName} borderColor="gray.200" readOnly />
+                  <Input value={user?.name} borderColor="gray.200" readOnly />
                 </Field.Root>
                 <Field.Root>
                   <Field.Label>MAIL</Field.Label>
                   <Input
-                    value="12345@example.com"
+                    value={user?.email}
                     borderColor="gray.200"
                     readOnly
                   />
@@ -48,7 +48,7 @@ export const UserDetailModal = memo((props: Props) => {
                 <Field.Root>
                   <Field.Label>TEL</Field.Label>
                   <Input
-                    value="090-1111-2222"
+                    value={user?.phone}
                     borderColor="gray.200"
                     readOnly
                   />

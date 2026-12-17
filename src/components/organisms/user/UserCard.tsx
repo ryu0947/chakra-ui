@@ -1,19 +1,16 @@
 import { Box, Stack, Image, Text } from "@chakra-ui/react";
-import { UserDetailModal } from "../../organisms/user/UserDetailModal";
-import { memo, useState } from "react";
+import { memo } from "react";
 
 type Props = {
+  id: number;
   imgUrl: string;
   userName: string;
   fullName: string;
+  onClick: (id: number) => void;
 };
 
 export const UserCard = memo((props: Props) => {
-  const [open, setOpen] = useState(false);
-  const onClickDialog = () => {
-    setOpen(!open);
-  };
-  const { imgUrl, userName, fullName } = props;
+  const { id, imgUrl, userName, fullName, onClick } = props;
   return (
     <>
       <Box
@@ -23,7 +20,7 @@ export const UserCard = memo((props: Props) => {
         borderRadius="10px"
         shadow="md"
         p={4}
-        onClick={onClickDialog}
+        onClick={() => onClick(id)}
         _hover={{ cursor: "pointer", opacity: 0.8 }}
       >
         <Stack textAlign="center">
@@ -42,12 +39,6 @@ export const UserCard = memo((props: Props) => {
           </Text>
         </Stack>
       </Box>
-      <UserDetailModal
-        open={open}
-        setOpen={setOpen}
-        userName={userName}
-        fullName={fullName}
-      />
     </>
   );
 });
